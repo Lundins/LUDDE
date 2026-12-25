@@ -26,6 +26,103 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(min-width:700px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:23px}main{padding:12px}}
+
+/* ===== Min Hälsocoach PRO · premium visual refresh ===== */
+:root{
+ --bg:#080e19;--panel:#111c2d;--panel2:#17263a;--text:#f4f7fb;
+ --muted:#9baec3;--accent:#70e0b4;--line:rgba(157,181,207,.15);
+ --danger:#ff8b9b;--glow:rgba(112,224,180,.14)
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 10% -8%,rgba(54,112,130,.22),transparent 38%),
+ radial-gradient(ellipse at 100% 0%,rgba(92,64,145,.17),transparent 34%),
+ var(--bg);
+ color:var(--text);letter-spacing:.005em
+}
+header{
+ max-width:1100px;padding:27px 20px 20px;position:relative;
+ border-bottom:1px solid var(--line)
+}
+header:before{
+ content:"";display:block;width:44px;height:4px;border-radius:8px;
+ background:linear-gradient(90deg,#ff5e7e,#ffb84d,#70df9a,#56c8ff,#ad82ff);
+ margin-bottom:15px
+}
+header h1{font-size:clamp(25px,5vw,34px);font-weight:800;letter-spacing:-1.1px}
+header p{font-size:14px;color:#a8bbce;margin-top:7px;letter-spacing:.04em}
+nav{
+ max-width:1100px;margin:0 auto;padding:13px 18px;gap:9px;
+ background:rgba(8,14,25,.92);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.16)
+}
+nav button{
+ border:1px solid rgba(157,181,207,.13);background:#111c2d;
+ color:#aabbd0;padding:11px 15px;border-radius:999px;
+ font-size:13px;font-weight:700;transition:all .18s ease
+}
+nav button.active{
+ color:#071b16;background:linear-gradient(135deg,#83edc3,#55cda2);
+ border-color:transparent;box-shadow:0 5px 18px rgba(91,211,164,.2)
+}
+main{max-width:1100px;padding:22px 18px 70px}
+.card{
+ position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(20,33,52,.97),rgba(14,25,41,.98));
+ border:1px solid rgba(157,181,207,.13);border-radius:22px;
+ padding:19px;margin-bottom:15px;box-shadow:0 12px 30px rgba(0,0,0,.13)
+}
+.card h2{font-size:19px;font-weight:750;letter-spacing:-.35px;margin-bottom:15px}
+.card h3{font-size:16px;font-weight:750}
+.grid{gap:13px}
+#home>.grid:first-child .card{
+ min-height:132px;display:flex;flex-direction:column;justify-content:center;
+ background:linear-gradient(145deg,#17283d,#111d30)
+}
+#home>.grid:first-child .card:nth-child(2){
+ background:linear-gradient(145deg,rgba(23,67,58,.92),rgba(16,39,42,.98));
+ border-color:rgba(112,224,180,.25)
+}
+.metric{font-size:31px;font-weight:850;letter-spacing:-1.2px;margin:5px 0}
+.green{color:#7be6bb}
+.muted,.hint{color:#a1b2c6}
+.bar{height:11px;background:#25364c;border-radius:99px}
+.bar span{border-radius:99px;background:linear-gradient(90deg,#58c99c,#9af0c8)}
+label{font-size:12px;font-weight:700;letter-spacing:.035em;color:#aabbd0;margin:13px 0 7px}
+input,select,textarea{
+ background:#0b1524;border:1px solid rgba(157,181,207,.2);
+ border-radius:13px;padding:13px 14px;color:#f4f7fb;min-height:47px
+}
+input:focus,select:focus,textarea:focus{
+ outline:none;border-color:#70e0b4;box-shadow:0 0 0 3px rgba(112,224,180,.12)
+}
+button,.btn{
+ border-radius:13px;padding:13px 16px;font-size:13px;font-weight:800;
+ background:linear-gradient(135deg,#83edc3,#55cda2);box-shadow:0 5px 15px rgba(70,190,145,.12)
+}
+button.secondary{background:#1b2b41;color:#e5edf6;border:1px solid rgba(157,181,207,.17);box-shadow:none}
+button.danger{background:#482a38;color:#ffdce3;box-shadow:none}
+.exercise,.notice{
+ border-radius:14px;border:1px solid rgba(157,181,207,.14);background:#0d1929
+}
+.item{padding:12px 0;border-bottom-color:rgba(157,181,207,.12)}
+table td,table th{border-bottom-color:rgba(157,181,207,.12);padding:11px 7px}
+footer{padding:30px}
+@media(min-width:700px){
+ main{padding-top:28px}
+ #home>.grid:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #home>.grid:first-child .card{min-height:150px}
+}
+@media(max-width:520px){
+ header{padding:23px 17px 17px}
+ nav{padding:11px 12px}
+ nav button{padding:10px 13px;font-size:12px}
+ main{padding:15px 13px 60px}
+ .card{padding:16px;border-radius:19px}
+ #home>.grid:first-child .card{min-height:116px}
+ .metric{font-size:27px}
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101827">
@@ -36,7 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 </head>
 <body>
-<header><h1>💚 Min Hälsocoach Pro</h1><p>Mat • rörelse • styrka • utveckling</p></header>
+<header><h1>💚 Min Hälsocoach PRO</h1><p>DIN PERSONLIGA HÄLSA · MAT · RÖRELSE · STYRKA</p></header>
 <nav id="nav">
 <button class="active" data-tab="home">Översikt</button><button data-tab="profile">Mina uppgifter</button><button data-tab="food">Mat & kalorier</button><button data-tab="activity">Promenader</button><button data-tab="training">Gymprogram</button><button data-tab="progress">Vikt & tidslinje</button><button data-tab="photo">Matfoto</button><button data-tab="changes">ChatGPT (ändring)</button>
 </nav>
