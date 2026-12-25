@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>Min Hälsocoach Pro</title>
+<title>Min Hälsocoach PRO · Truth Mode</title>
 <style>
 :root{--bg:#0b1220;--panel:#131e30;--panel2:#1b2940;--text:#edf3fb;--muted:#9aabc1;--accent:#65d6a5;--line:#2a3a52;--danger:#ff8c8c}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#09111e 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -123,6 +123,41 @@ footer{padding:30px}
  .metric{font-size:27px}
 }
 
+
+.truth-card{border-color:rgba(255,190,100,.32);background:linear-gradient(145deg,rgba(49,39,29,.65),rgba(17,28,45,.98))}
+.truth-label{font-size:11px;letter-spacing:.13em;font-weight:900;color:#f4c27b;margin-bottom:8px}
+#weightChart svg{display:block;width:100%;height:auto;max-height:250px}
+.chart-grid{stroke:rgba(160,180,205,.18);stroke-width:1}.chart-line{fill:none;stroke:#78e3b8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-dot{fill:#78e3b8;stroke:#102033;stroke-width:2}.chart-label{fill:#a8bbce;font-size:10px}
+
+
+/* Truth Mode / mobile polish */
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rainbow-mark{display:block;width:52px;height:5px;border-radius:20px;background:linear-gradient(90deg,#ff5577,#ffb84d,#70df9a,#56c8ff,#ad82ff)}
+.status-pill,.truth-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b9c9d9;border:1px solid var(--line);border-radius:999px;padding:6px 9px}
+.header-actions{display:flex;gap:8px;margin-top:12px}
+.header-actions button[hidden]{display:none}
+.truth-card{border-color:rgba(255,190,90,.25);background:linear-gradient(145deg,rgba(49,43,35,.58),rgba(17,28,45,.98))}
+.truth-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.truth-heading h2{margin-bottom:8px}
+.truth-tag{color:#f2ca83;border-color:rgba(242,202,131,.25)}
+.macro-grid{margin-top:12px}
+.macro-grid>div{display:flex;flex-direction:column;gap:4px}
+.chart-line{fill:none;stroke:#70e0b4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart-dot{fill:#a7f3d0;stroke:#0b1524;stroke-width:2}
+.chart-grid{stroke:rgba(157,181,207,.18);stroke-dasharray:3 4}
+.chart-label{fill:#9baec3;font-size:10px}
+#weightChart svg{width:100%;height:auto;max-height:230px}
+.notice{line-height:1.5}
+input[type=file]{padding:10px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #70e0b4;outline-offset:2px}
+@media(max-width:520px){
+ header{padding-top:20px}
+ .truth-heading{align-items:flex-start;flex-direction:column}
+ .header-actions button{flex:1}
+ .row{align-items:stretch}
+ .row button{min-height:44px}
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101827">
@@ -133,7 +168,7 @@ footer{padding:30px}
 
 </head>
 <body>
-<header><h1>💚 Min Hälsocoach PRO</h1><p>DIN PERSONLIGA HÄLSA · MAT · RÖRELSE · STYRKA</p></header>
+<header><div class="topline"><span class="rainbow-mark"></span><span id="connectionStatus" class="status-pill">Kontrollerar anslutning…</span></div><h1>💚 Min Hälsocoach PRO</h1><p>DIN PERSONLIGA HÄLSA · MAT · RÖRELSE · STYRKA</p><div class="header-actions"><button id="installApp" class="secondary" hidden>Installera appen</button><button id="updateApp" class="secondary" hidden>Uppdatera appen</button></div></header>
 <nav id="nav">
 <button class="active" data-tab="home">Översikt</button><button data-tab="profile">Mina uppgifter</button><button data-tab="food">Mat & kalorier</button><button data-tab="activity">Promenader</button><button data-tab="training">Gymprogram</button><button data-tab="progress">Vikt & tidslinje</button><button data-tab="photo">Matfoto</button><button data-tab="changes">ChatGPT (ändring)</button>
 </nav>
@@ -146,6 +181,7 @@ footer{padding:30px}
 </div>
 <div class="card"><h2>Dagens läge</h2><div class="row"><div><div class="muted">Ätit</div><div class="metric" id="eaten">0</div></div><div><div class="muted">Kvar</div><div class="metric green" id="left">2 000</div></div></div><div class="bar" style="margin:12px 0"><span id="foodBar"></span></div><div class="row"><div><div class="muted">Protein</div><b id="proteinToday">0 g</b></div><div><div class="muted">Steg idag</div><b id="stepsToday">0</b></div><div><div class="muted">Träning idag</div><b id="trainingToday">0 min</b></div></div></div>
 <div class="card"><h2>Din beräknade energiförbrukning</h2><div class="row"><div><div class="muted">Totalförbrukning / dag</div><div class="metric" id="tdee">2 846</div></div><div><div class="muted">Underskott vid mål</div><div class="metric" id="deficit">846</div></div></div><p class="hint">Totalförbrukningen är en uppskattning och ändras med vikt och aktivitetsnivå. Kalorimålet styrs separat av dig.</p></div>
+<div class="card truth-card"><div class="truth-label">TRUTH MODE · ÄRLIG BERÄKNING</div><h2>Vad siffrorna faktiskt betyder</h2><p class="hint" id="truthSummary">BMR är uppskattad viloförbrukning. TDEE är en uppskattning av totalförbrukningen – inte ett uppmätt värde.</p><div class="grid"><div><div class="muted">Underskott med ditt kaloriintag</div><b id="truthDeficit">–</b></div><div><div class="muted">Teoretisk takt</div><b id="truthRate">–</b></div></div><p class="notice" id="truthWarning">Värdena är uppskattningar. Följ vikttrenden över flera veckor och justera utifrån verkligt utfall.</p></div>
 <div class="card"><h2>Snabbregistrering</h2><div class="row"><button onclick="showTab('food')">＋ Lägg till mat</button><button class="secondary" onclick="showTab('activity')">＋ Promenad</button><button class="secondary" onclick="showTab('training')">＋ Träning</button></div></div>
 <div class="card"><h2>Veckans aktivitet</h2><div class="grid"><div><div class="muted">Promenader</div><b id="weekWalk">0 min</b></div><div><div class="muted">Gympass</div><b id="weekGym">0 pass</b></div><div><div class="muted">Steg</div><b id="weekSteps">0</b></div><div><div class="muted">Träningstid</div><b id="weekGymTime">0 min</b></div></div></div>
 </section>
@@ -154,8 +190,8 @@ footer{padding:30px}
 <div class="card"><h3>Beräkning</h3><div class="item"><span>Basalomsättning</span><b id="profileBmr">–</b></div><div class="item"><span>Uppskattad totalförbrukning</span><b id="profileTdee">–</b></div><div class="item"><span>Underskott enligt ditt mål</span><b id="profileDeficit">–</b></div></div>
 </section>
 <section id="food" class="tab">
-<div class="card"><h2>Lägg till mat</h2><label>Livsmedel / måltid</label><input id="mealName" placeholder="Ex. kyckling med ris"><div class="grid"><div><label>Kalorier (kcal)</label><input id="mealCalories" type="number" min="0"></div><div><label>Protein (g)</label><input id="mealProtein" type="number" min="0"></div></div><label>Datum</label><input id="mealDate" type="date"><button class="full" onclick="addMeal()">Lägg till måltid</button></div>
-<div class="card"><h2>Dagens mat</h2><div id="mealList"></div><div class="item"><b>Summa</b><b id="mealTotals">0 kcal • 0 g protein</b></div></div>
+<div class="card"><h2>Lägg till mat</h2><label>Livsmedel / måltid</label><input id="mealName" placeholder="Ex. kyckling med ris"><div class="grid"><div><label>Kalorier (kcal)</label><input id="mealCalories" type="number" min="0" inputmode="numeric"></div><div><label>Protein (g)</label><input id="mealProtein" type="number" min="0" inputmode="decimal"></div><div><label>Kolhydrater (g)</label><input id="mealCarbs" type="number" min="0" inputmode="decimal"></div><div><label>Fett (g)</label><input id="mealFat" type="number" min="0" inputmode="decimal"></div></div><label>Datum</label><input id="mealDate" type="date"><button class="full" onclick="addMeal()">Lägg till måltid</button></div>
+<div class="card"><h2>Dagens mat</h2><div id="mealList"></div><div class="item"><b>Summa</b><b id="mealTotals">0 kcal • 0 g protein</b></div><div class="grid macro-grid"><div><span class="muted">Kolhydrater</span><b id="carbsToday">0 g</b></div><div><span class="muted">Fett</span><b id="fatToday">0 g</b></div></div></div>
 <div class="card"><h2>Enkla proteinrika måltider</h2><div class="item"><span>Kyckling, ris och grönsaker</span><b>ca 550 kcal / 50 g protein</b></div><div class="item"><span>Lax med potatis</span><b>ca 600 kcal / 40 g protein</b></div><div class="item"><span>Nötfärs med potatis</span><b>ca 550 kcal / 40 g protein</b></div><div class="item"><span>Kvarg med bär</span><b>ca 200 kcal / 25 g protein</b></div><p class="hint">Värdena är ungefärliga och varierar med mängd och tillagning.</p></div>
 </section>
 <section id="activity" class="tab">
@@ -163,7 +199,7 @@ footer{padding:30px}
 <div class="card"><h2>Promenadhistorik</h2><div id="walkList"></div></div>
 </section>
 <section id="training" class="tab">
-<div class="card"><h2>Träningspass</h2><div class="grid"><div><label>Datum</label><input id="gymDate" type="date"></div><div><label>Pass / muskelgrupp</label><select id="gymType"><option>Bröst & axlar</option><option>Rygg & biceps</option><option>Ben & mage</option><option>Armar</option><option>Helkropp</option><option>Eget pass</option></select></div><div><label>Träningstid (min)</label><input id="gymMinutes" type="number" value="60"></div><div><label>Intensitet</label><select id="gymIntensity"><option value="3.5">Lätt</option><option value="5" selected>Normal styrketräning</option><option value="6">Intensiv</option><option value="8">Mycket intensiv</option></select></div></div><p class="hint" id="gymEstimate">Uppskattad kaloriförbrukning: –</p><button class="full" onclick="addGym()">Spara träningspass</button></div>
+<div class="card"><h2>Träningspass</h2><div class="grid"><div><label>Datum</label><input id="gymDate" type="date"></div><div><label>Pass / muskelgrupp</label><select id="gymType"><option>Bröst & axlar</option><option>Rygg & biceps</option><option>Ben & mage</option><option>Armar</option><option>Helkropp</option><option>Eget pass</option></select></div><div><label>Träningstid (min)</label><input id="gymMinutes" type="number" value="60"></div><div><label>Intensitet</label><select id="gymIntensity"><option value="3.5">Lätt</option><option value="5" selected>Normal styrketräning</option><option value="6">Intensiv</option><option value="8">Mycket intensiv</option></select></div></div><label>Övningar / vikter / anteckningar (valfritt)</label><textarea id="gymNotes" rows="2" placeholder="Ex. hantelpress 3×10, rodd 3×12 …"></textarea><p class="hint" id="gymEstimate">Uppskattad kaloriförbrukning: –</p><button class="full" onclick="addGym()">Spara träningspass</button></div>
 <div class="card"><h2>Förslag på träningsupplägg – 2–3 pass/vecka</h2><p class="hint">Välj belastning som låter dig utföra rörelserna kontrollerat. Börja med 2–3 set per övning och cirka 8–12 repetitioner.</p>
 <div class="exercise"><b>Pass A – Bröst, axlar & triceps</b><div>Hantelpress • Lutande hantelpress • Axelpress • Sidolyft • Tricepspress</div></div>
 <div class="exercise"><b>Pass B – Rygg & biceps</b><div>Enarms hantelrodd • Framåtlutad rodd • Omvända flyes • Bicepscurl • Hammercurl</div></div>
@@ -174,25 +210,29 @@ footer{padding:30px}
 <section id="progress" class="tab">
 <div class="card"><h2>Viktregistrering</h2><div class="grid"><div><label>Vikt (kg)</label><input id="logWeight" type="number" step=".1"></div><div><label>Datum</label><input id="weightDate" type="date"></div></div><button class="full" onclick="addWeight()">Spara vikt</button><div id="weightList"></div></div>
 <div class="card"><h2>Tidslinje mot målet</h2><div class="metric green" id="timeline">–</div><p class="hint" id="timelineText">Prognosen baseras på din valda takt och uppdateras när du registrerar ny vikt.</p><div id="timelineRows"></div></div>
+<div class="card"><h2>Viktutveckling</h2><p class="hint">Visar dina faktiska invägningar. Enstaka mätningar kan variera med vätska och maginnehåll.</p><div id="weightChart" role="img" aria-label="Graf över registrerad vikt"></div><p class="hint" id="weightTrendText">Registrera minst två vikter för att se en trend.</p></div>
 <div class="card"><h2>Veckosammanfattning</h2><div class="grid"><div><div class="muted">Promenadtid</div><b id="sumWalk">0 min</b></div><div><div class="muted">Gympass</div><b id="sumGym">0</b></div><div><div class="muted">Gymtid</div><b id="sumGymMinutes">0 min</b></div><div><div class="muted">Promenaddistans</div><b id="sumDistance">0 km</b></div></div><p class="hint">Veckosiffror räknas från de senaste sju dagarna.</p></div>
 </section>
 <section id="photo" class="tab"><div class="pagehead"><div><div class="eyebrow">BILDANALYS</div><h2>Matfoto & kalorier</h2><p>Fotografera maten, uppskatta näringen och korrigera resultatet.</p></div><span class="chip">Foto • analys • korrigering</span></div>
-<div class="card"><h3>1. Fotografera eller välj en bild</h3><input id="foodPhoto" type="file" accept="image/*" capture="environment"><img id="photoPreview" style="display:none;width:100%;max-height:340px;object-fit:contain;background:#08111f;border-radius:16px;margin-top:12px"><label>Vad innehåller måltiden? (valfritt)</label><textarea id="photoNotes" rows="2" placeholder="Ex. lax, potatis, sås och ett glas mjölk. Ange gärna mängd."></textarea><div class="notice" style="margin-top:12px">Bilden kan visas här, men automatisk AI-tolkning kräver en ansluten AI-tjänst och internet. Den här versionen skapar en färdig analysfråga till ChatGPT. När du fått uppskattningen fyller du in den nedan och kan korrigera allt innan du sparar.</div><button class="btn full" style="margin-top:12px" onclick="makePhotoPrompt()">Skapa analysfråga till ChatGPT</button><label>Analysfråga</label><textarea id="photoPrompt" rows="5" readonly></textarea><button class="btn secondary full" onclick="copyText('photoPrompt')">Kopiera analysfråga</button></div>
+<div class="card"><h3>1. Fotografera eller välj en bild</h3><input id="foodPhoto" type="file" accept="image/*" capture="environment"><img id="photoPreview" style="display:none;width:100%;max-height:340px;object-fit:contain;background:#08111f;border-radius:16px;margin-top:12px"><label>Vad innehåller måltiden? (valfritt)</label><textarea id="photoNotes" rows="2" placeholder="Ex. lax, potatis, sås och ett glas mjölk. Ange gärna mängd."></textarea><div class="notice" style="margin-top:12px">Viktigt: appen har ingen inbyggd bild-AI. Bilden visas här på telefonen. Öppna ChatGPT, bifoga bilden där och använd analysfrågan. Resultatet är en uppskattning – kontrollera portionsstorlek och korrigera värdena innan du sparar.</div><button class="btn full" style="margin-top:12px" onclick="makePhotoPrompt()">Skapa analysfråga till ChatGPT</button><label>Analysfråga</label><textarea id="photoPrompt" rows="5" readonly></textarea><button class="btn secondary full" onclick="copyText('photoPrompt')">Kopiera analysfråga</button><a class="btn full" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://chatgpt.com/" target="_blank" rel="noopener">Öppna ChatGPT – bifoga bilden där</a></div>
 <div class="card"><h3>2. Fyll i eller korrigera analysen</h3><p class="hint">Skriv in värdena från analysen. Ändra mängd eller näringsvärden om uppskattningen inte stämmer.</p><div class="grid"><div><label>Måltidens namn</label><input id="photoMealName" placeholder="Ex. Lunch – kyckling och ris"></div><div><label>Portion / mängd</label><input id="photoPortion" placeholder="Ex. 350 g"></div><div><label>Kalorier (kcal)</label><input id="photoCalories" type="number" min="0" placeholder="Ex. 650"></div><div><label>Protein (g)</label><input id="photoProtein" type="number" min="0" placeholder="Ex. 45"></div><div><label>Kolhydrater (g)</label><input id="photoCarbs" type="number" min="0" placeholder="Ex. 70"></div><div><label>Fett (g)</label><input id="photoFat" type="number" min="0" placeholder="Ex. 18"></div><div><label>Salt (g) – om känt</label><input id="photoSalt" type="number" min="0" step=".1" placeholder="Ex. 2.1"></div><div><label>Datum</label><input id="photoDate" type="date"></div></div><div class="row between" style="margin-top:12px"><span class="muted">Kontrollera värdena innan du sparar.</span><button class="btn small" onclick="savePhotoMeal()">Spara i matdagboken</button></div></div>
 <div class="card"><h3>3. Hälsokoll</h3><p class="hint">Näringsvärden kan ge ledtrådar om mycket salt, socker eller mättat fett. En matbild kan inte avgöra om en måltid skadar ett visst organ eller diagnostisera sjukdom. Vid kända medicinska kostrestriktioner behövs individuella råd.</p></div></section>
 <section id="changes" class="tab">
 <div class="card"><h2>ChatGPT (ändring)</h2><p class="hint">Skriv vad du vill ändra, lägga till eller ta bort i appen. Knappen skapar en färdig instruktion som du kan kopiera och skicka i ChatGPT-chatten där appen byggdes.</p><label>Vad vill du ändra?</label><textarea id="changeRequest" rows="6" placeholder="Ex. Lägg till midjemått och ett diagram. Ta bort aktivitetsfältet. Lägg till övningar för axlar..."></textarea><div class="row"><button onclick="makeChangePrompt()">Skapa ändringsinstruktion</button><button class="secondary" onclick="copyText('changePrompt')">Kopiera</button></div><label>Färdig instruktion</label><textarea id="changePrompt" rows="7" readonly></textarea><p class="notice">Ändringsfliken kan inte på egen hand skriva om appens kod. Skicka instruktionen till ChatGPT så kan en ny version byggas.</p></div>
-<div class="card"><h3>Data och säkerhetskopia</h3><p class="hint">Dina registreringar sparas lokalt i webbläsaren på den här enheten. Exportera en säkerhetskopia regelbundet.</p><div class="row"><button onclick="exportData()">Exportera data</button><label class="btn secondary" style="text-align:center">Importera data<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div><button class="danger full" style="margin-top:12px" onclick="clearData()">Radera all sparad data</button></div>
+<div class="card"><h3>Installera, uppdatera och skydda dina data</h3><p class="hint">När appen är publicerad på HTTPS kan du installera den från Chrome-menyn → Installera appen. Den fungerar offline efter att den laddats ned en gång. Registreringar ligger lokalt på just den här enheten och synkas inte automatiskt mellan telefoner.</p><p class="hint">Om en ny version publiceras: öppna appen med internet och välj Uppdatera appen om knappen visas. Exportera en säkerhetskopia före större uppdateringar eller byte av telefon.</p></div><div class="card"><h3>Data och säkerhetskopia</h3><p class="hint">Dina registreringar sparas lokalt i webbläsaren på den här enheten. Exportera en säkerhetskopia regelbundet.</p><div class="row"><button onclick="exportData()">Exportera JSON</button><button class="secondary" onclick="exportCSV()">Exportera mat som CSV</button><label class="btn secondary" style="text-align:center">Importera data<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div><button class="danger full" style="margin-top:12px" onclick="clearData()">Radera all sparad data</button></div>
 </section>
-</main><footer>Min Hälsocoach • Beräkningar och kaloriförbrukning är uppskattningar, inte medicinska mätvärden.</footer>
+</main><footer>Min Hälsocoach PRO · Truth Mode · Version 2.0 • Data sparas lokalt i den här webbläsaren. Exportera backup regelbundet. Beräkningar är uppskattningar, inte medicinska mätvärden.</footer>
 <script>
 const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 let data=JSON.parse(localStorage.getItem('minHalsocoach')||'null')||{
-profile:{weight:90,goalWeight:80,height:185,age:44,sex:'male',activityFactor:1.55,calorieGoal:2000,proteinGoal:170,stepGoal:10000,lossRate:.4},
+profile:{weight:83,goalWeight:79,height:185,age:44,sex:'male',activityFactor:1.55,calorieGoal:2200,proteinGoal:160,stepGoal:10000,lossRate:.4},
 meals:[],walks:[],gyms:[],weights:[{date:today(),weight:90}]
 };
-function save(){localStorage.setItem('minHalsocoach',JSON.stringify(data));render()}
+function save(){
+ try{localStorage.setItem('minHalsocoach',JSON.stringify(data));render()}
+ catch(e){alert('Kunde inte spara lokalt. Lagringsutrymmet kan vara fullt. Exportera en säkerhetskopia och frigör utrymme.');}
+}
 function n(v){return Number(v)||0}function fmt(v){return Math.round(v).toLocaleString('sv-SE')}function dateInput(id){$(id).value=today()}
 function bmr(){let p=data.profile;return 10*p.weight+6.25*p.height-5*p.age+(p.sex==='male'?5:-161)}
 function tdee(){return bmr()*data.profile.activityFactor}
@@ -200,42 +240,76 @@ function bmi(){let p=data.profile;return p.weight/((p.height/100)**2)}
 function dayItems(arr,date=today()){return arr.filter(x=>x.date===date)}
 function lastDays(arr,days=7){let cutoff=new Date();cutoff.setDate(cutoff.getDate()-days+1);let s=cutoff.toISOString().slice(0,10);return arr.filter(x=>x.date>=s&&x.date<=today())}
 function render(){
-let p=data.profile, bm=bmi(), eaten=dayItems(data.meals).reduce((s,x)=>s+x.cal,0),prot=dayItems(data.meals).reduce((s,x)=>s+x.prot,0),walks=lastDays(data.walks),gyms=lastDays(data.gyms),steps=dayItems(data.walks).reduce((s,x)=>s+x.steps,0),gymToday=dayItems(data.gyms).reduce((s,x)=>s+x.min,0);
-$('bmi').textContent=bm.toFixed(1).replace('.',',');$('bmiText').textContent=bm<18.5?'Undervikt':bm<25?'Normalintervall':bm<30?'Över normalintervallet':'BMI i fetmaområdet';
-$('calTarget').textContent=fmt(p.calorieGoal);$('bmr').textContent=fmt(bmr());$('tdee').textContent=fmt(tdee());$('deficit').textContent=fmt(tdee()-p.calorieGoal);
-$('eaten').textContent=fmt(eaten)+' kcal';$('left').textContent=fmt(p.calorieGoal-eaten)+' kcal';$('foodBar').style.width=Math.min(100,eaten/p.calorieGoal*100)+'%';$('proteinToday').textContent=fmt(prot)+' / '+p.proteinGoal+' g';$('stepsToday').textContent=fmt(steps);$('trainingToday').textContent=gymToday+' min';
-$('weekWalk').textContent=fmt(walks.reduce((s,x)=>s+x.min,0))+' min';$('weekGym').textContent=gyms.length+' pass';$('weekSteps').textContent=fmt(walks.reduce((s,x)=>s+x.steps,0));$('weekGymTime').textContent=fmt(gyms.reduce((s,x)=>s+x.min,0))+' min';
-$('profileBmr').textContent=fmt(bmr())+' kcal';$('profileTdee').textContent=fmt(tdee())+' kcal';$('profileDeficit').textContent=fmt(tdee()-p.calorieGoal)+' kcal/dag';
-$('mealList').innerHTML=dayItems(data.meals).map((x,i)=>`<div class="item"><span>${esc(x.name)}<small class="small"> • ${x.prot} g protein</small></span><b>${x.cal} kcal</b><button class="danger" onclick="del('meals',${data.meals.indexOf(x)})">×</button></div>`).join('')||'<p class="hint">Inga måltider registrerade idag.</p>';
-$('mealTotals').textContent=fmt(eaten)+' kcal • '+fmt(prot)+' g protein';
-$('walkList').innerHTML=data.walks.slice().reverse().slice(0,20).map(x=>`<div class="item"><span>${x.date} • ${x.min} min • ${x.km.toFixed(2)} km</span><span>${fmt(x.kcal)} kcal <button class="secondary" onclick="editEntry('walks',${data.walks.indexOf(x)})">Ändra</button> <button class="danger" onclick="del('walks',${data.walks.indexOf(x)})">×</button></span></div>`).join('')||'<p class="hint">Inga promenader ännu.</p>';
-$('gymList').innerHTML=data.gyms.slice().reverse().slice(0,20).map(x=>`<div class="item"><span>${x.date} • ${esc(x.type)} • ${x.min} min</span><span>${fmt(x.kcal)} kcal <button class="secondary" onclick="editEntry('gyms',${data.gyms.indexOf(x)})">Ändra</button> <button class="danger" onclick="del('gyms',${data.gyms.indexOf(x)})">×</button></span></div>`).join('')||'<p class="hint">Inga gympass ännu.</p>';
-$('weightList').innerHTML=data.weights.slice().reverse().slice(0,12).map((x,i)=>`<div class="item"><span>${x.date}</span><b>${x.weight} kg</b><button class="danger" onclick="del('weights',${data.weights.indexOf(x)})">×</button></div>`).join('');
-let diff=p.weight-p.goalWeight, weeks=p.lossRate>0?Math.max(0,diff/p.lossRate):Infinity;$('timeline').textContent=diff<=0?'Målet uppnått!':isFinite(weeks)?Math.ceil(weeks)+' veckor':'Ange viktnedgångstakt';$('timelineText').textContent=diff>0?`Ungefär ${Math.ceil(weeks/4.345)} månader från aktuell vikt på ${p.weight} kg till ${p.goalWeight} kg vid ${p.lossRate} kg/vecka. Verklig takt kan variera.`:'Du är vid eller under din målvikt.';
-$('timelineRows').innerHTML=diff>0&&isFinite(weeks)?[0,.25,.5,.75,1].map(q=>`<div class="item"><span>${Math.round(weeks*q)} veckor</span><b>${(p.weight-diff*q).toFixed(1)} kg</b></div>`).join(''):'';
-$('sumWalk').textContent=fmt(walks.reduce((s,x)=>s+x.min,0))+' min';$('sumGym').textContent=gyms.length;$('sumGymMinutes').textContent=fmt(gyms.reduce((s,x)=>s+x.min,0))+' min';$('sumDistance').textContent=walks.reduce((s,x)=>s+x.km,0).toFixed(1)+' km';
+ let p=data.profile, bm=bmi(), eaten=dayItems(data.meals).reduce((a,x)=>a+n(x.cal),0),prot=dayItems(data.meals).reduce((a,x)=>a+n(x.prot),0),walks=lastDays(data.walks),gyms=lastDays(data.gyms),steps=dayItems(data.walks).reduce((a,x)=>a+n(x.steps),0),gymToday=dayItems(data.gyms).reduce((a,x)=>a+n(x.min),0);
+ const deficit=tdee()-p.calorieGoal, weeklyRate=deficit*7/7700, pct=p.weight>0?weeklyRate/p.weight*100:0;
+ $('bmi').textContent=bm.toFixed(1).replace('.',',');$('bmiText').textContent=bm<18.5?'Under normalintervallet':bm<25?'Normalintervall':bm<30?'Över normalintervallet':'BMI i fetmaområdet';
+ $('calTarget').textContent=fmt(p.calorieGoal);$('bmr').textContent=fmt(bmr());$('tdee').textContent=fmt(tdee());$('deficit').textContent=fmt(deficit);
+ $('eaten').textContent=fmt(eaten)+' kcal';$('left').textContent=fmt(p.calorieGoal-eaten)+' kcal';$('foodBar').style.width=Math.max(0,Math.min(100,eaten/Math.max(1,p.calorieGoal)*100))+'%';$('proteinToday').textContent=fmt(prot)+' / '+p.proteinGoal+' g';if($('carbsToday'))$('carbsToday').textContent=fmt(carbs)+' g';if($('fatToday'))$('fatToday').textContent=fmt(fat)+' g';$('stepsToday').textContent=fmt(steps);$('trainingToday').textContent=gymToday+' min';
+ $('weekWalk').textContent=fmt(walks.reduce((a,x)=>a+n(x.min),0))+' min';$('weekGym').textContent=gyms.length+' pass';$('weekSteps').textContent=fmt(walks.reduce((a,x)=>a+n(x.steps),0));$('weekGymTime').textContent=fmt(gyms.reduce((a,x)=>a+n(x.min),0))+' min';
+ $('profileBmr').textContent=fmt(bmr())+' kcal';$('profileTdee').textContent=fmt(tdee())+' kcal';$('profileDeficit').textContent=fmt(deficit)+' kcal/dag';
+ $('truthDeficit').textContent=fmt(deficit)+' kcal/dag';$('truthRate').textContent=(weeklyRate>=0?weeklyRate.toFixed(2):'+'+Math.abs(weeklyRate).toFixed(2))+' kg/vecka (teori)';
+ let warn='Detta är en grov energimodell, inte en garanti. Jämför genomsnittsvikt över minst 3–4 veckor.';
+ if(deficit>700||pct>0.75)warn='OBS: Modellen visar ett relativt stort underskott ('+fmt(deficit)+' kcal/dag, cirka '+weeklyRate.toFixed(2)+' kg/vecka teoretiskt). Det är inte en faktisk prognos. Följ 3–4 veckors viktmedel, ork, hunger och träningsprestation; sänk inte intaget ytterligare utan goda skäl.';
+ else if(deficit<0)warn='Ditt valda kaloriintag ligger över beräknad totalförbrukning. Modellen förutspår inte viktnedgång med dessa inställningar.';
+ $('truthWarning').textContent=warn;$('truthSummary').textContent='BMR '+fmt(bmr())+' kcal är uppskattad viloförbrukning. TDEE '+fmt(tdee())+' kcal bygger på aktivitetsfaktor '+p.activityFactor+' och måste stämmas av mot viktutvecklingen.';
+ $('mealList').innerHTML=dayItems(data.meals).map(x=>`<div class="item"><span>${esc(x.name)}<small class="small"> • ${fmt(x.prot)} g protein</small></span><span>${fmt(x.cal)} kcal <button class="secondary" onclick="editMeal(${data.meals.indexOf(x)})">Ändra</button> <button class="danger" onclick="del('meals',${data.meals.indexOf(x)})">×</button></span></div>`).join('')||'<p class="hint">Inga måltider registrerade idag.</p>';
+ $('mealTotals').textContent=fmt(eaten)+' kcal • '+fmt(prot)+' g protein';
+ $('walkList').innerHTML=data.walks.slice().reverse().slice(0,30).map(x=>`<div class="item"><span>${x.date} • ${fmt(x.min)} min • ${n(x.km).toFixed(2)} km</span><span>${fmt(x.kcal)} kcal <button class="secondary" onclick="editEntry('walks',${data.walks.indexOf(x)})">Ändra</button> <button class="danger" onclick="del('walks',${data.walks.indexOf(x)})">×</button></span></div>`).join('')||'<p class="hint">Inga promenader ännu.</p>';
+ $('gymList').innerHTML=data.gyms.slice().reverse().slice(0,30).map(x=>`<div class="item"><span>${x.date} • ${esc(x.type)} • ${fmt(x.min)} min${x.notes?' • '+esc(x.notes):''}</span><span>${fmt(x.kcal)} kcal <button class="secondary" onclick="editEntry('gyms',${data.gyms.indexOf(x)})">Ändra</button> <button class="danger" onclick="del('gyms',${data.gyms.indexOf(x)})">×</button></span></div>`).join('')||'<p class="hint">Inga gympass ännu.</p>';
+ $('weightList').innerHTML=data.weights.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20).map(x=>`<div class="item"><span>${x.date}</span><b>${n(x.weight).toFixed(1)} kg</b><button class="secondary" onclick="editWeight('${x.date}',${x.weight})">Ändra</button><button class="danger" onclick="delWeight('${x.date}',${x.weight})">×</button></div>`).join('');
+ let diff=p.weight-p.goalWeight, weeks=p.lossRate>0?Math.max(0,diff/p.lossRate):Infinity;$('timeline').textContent=diff<=0?'Målet uppnått!':isFinite(weeks)?'Scenario: cirka '+Math.ceil(weeks)+' veckor':'Ange viktnedgångstakt';$('timelineText').textContent=diff>0?`Planeringsscenario från ${p.weight} till ${p.goalWeight} kg vid vald takt ${p.lossRate} kg/vecka. Det är inte en personlig prognos; verklig takt varierar och brukar inte vara helt linjär.`:'Du är vid eller under din målvikt.';
+ $('timelineRows').innerHTML=diff>0&&isFinite(weeks)?[0,.25,.5,.75,1].map(q=>`<div class="item"><span>Scenario ${Math.round(weeks*q)} veckor</span><b>${(p.weight-diff*q).toFixed(1)} kg</b></div>`).join(''):' ';
+ $('sumWalk').textContent=fmt(walks.reduce((a,x)=>a+n(x.min),0))+' min';$('sumGym').textContent=gyms.length;$('sumGymMinutes').textContent=fmt(gyms.reduce((a,x)=>a+n(x.min),0))+' min';$('sumDistance').textContent=walks.reduce((a,x)=>a+n(x.km),0).toFixed(1)+' km';
+ drawWeightChart();
+}
+function drawWeightChart(){
+ const el=$('weightChart');if(!el)return;let pts=data.weights.filter(x=>n(x.weight)>0).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ if(pts.length<2){el.innerHTML='<p class="hint">Registrera minst två invägningar på olika datum för att skapa grafen.</p>';$('weightTrendText').textContent='Ingen trend kan beräknas ännu.';return;}
+ const vals=pts.map(x=>n(x.weight)),min=Math.min(...vals)-1,max=Math.max(...vals)+1,lo=Math.min(...vals),hi=Math.max(...vals),w=320,h=160,pad=22;
+ const xy=vals.map((v,i)=>[pad+i*(w-2*pad)/(vals.length-1),h-pad-(v-min)/(max-min||1)*(h-2*pad)]);
+ const path=xy.map((a,i)=>(i?'L':'M')+a[0].toFixed(1)+','+a[1].toFixed(1)).join(' ');
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Vikt från ${vals[0]} till ${vals.at(-1)} kilo"><line class="chart-grid" x1="${pad}" y1="${pad}" x2="${w-pad}" y2="${pad}"/><line class="chart-grid" x1="${pad}" y1="${h/2}" x2="${w-pad}" y2="${h/2}"/><line class="chart-grid" x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}"/><path class="chart-line" d="${path}"/>${xy.map((a,i)=>`<circle class="chart-dot" cx="${a[0]}" cy="${a[1]}" r="4"><title>${pts[i].date}: ${vals[i].toFixed(1)} kg</title></circle>`).join('')}<text class="chart-label" x="${pad}" y="12">${hi.toFixed(1)} kg</text><text class="chart-label" x="${pad}" y="${h-3}">${lo.toFixed(1)} kg</text><text class="chart-label" x="${w-pad}" y="${h-3}" text-anchor="end">${pts.at(-1).date.slice(5)}</text></svg>`;
+ let change=vals.at(-1)-vals[0];$('weightTrendText').textContent=`Förändring mellan första och senaste registreringen: ${change>0?'+':''}${change.toFixed(1)} kg över ${pts.length} invägningar. Detta är inte nödvändigtvis en jämn trend.`;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function saveProfile(){let p=data.profile;for(let k of ['weight','goalWeight','height','age','activityFactor','calorieGoal','proteinGoal','stepGoal','lossRate'])p[k]=n($(k).value);p.sex=$('sex').value;data.weights.push({date:today(),weight:p.weight});save();alert('Uppgifter sparade och beräkningar uppdaterade.')}
-function addMeal(){let name=$('mealName').value.trim(),cal=n($('mealCalories').value),prot=n($('mealProtein').value),date=$('mealDate').value||today();if(!name||cal<0)return alert('Fyll i måltid och kalorier.');data.meals.push({name,cal,prot,date});$('mealName').value='';$('mealCalories').value='';$('mealProtein').value='';save()}
-function walkCalc(){let min=n($('walkMinutes').value),speed=n($('walkSpeed').value)||5,km=$('walkDistance').value.trim()===''?min*speed/60:n($('walkDistance').value),met=n($('walkIntensity').value),kcal=met*3.5*data.profile.weight/200*min;$('walkEstimate').textContent=`Beräknad sträcka: ${km.toFixed(2)} km • uppskattad förbrukning: ${fmt(kcal)} kcal. Du kan skriva in egen sträcka.`;return {min,km,kcal,steps:n($('walkSteps').value),date:$('walkDate').value||today()}}
+function saveProfile(){let p=data.profile;for(let k of ['weight','goalWeight','height','age','activityFactor','calorieGoal','proteinGoal','stepGoal','lossRate'])p[k]=n($(k).value);p.sex=$('sex').value;if(p.weight<=0||p.height<=0||p.age<=0||p.calorieGoal<=0)return alert('Kontrollera vikt, längd, ålder och kalorimål.');let existing=data.weights.find(x=>x.date===today());if(existing)existing.weight=p.weight;else data.weights.push({date:today(),weight:p.weight});save();alert('Sparat. Beräkningarna är uppskattningar – jämför med vikttrenden över tid.')}
+function addMeal(){let name=$('mealName').value.trim(),cal=n($('mealCalories').value),prot=n($('mealProtein').value),date=$('mealDate').value||today();if(!name||cal<=0||prot<0)return alert('Fyll i måltid, kalorier över noll och giltigt protein.');data.meals.push({name,cal,prot,carbs:n($('mealCarbs')?.value),fat:n($('mealFat')?.value),date});$('mealName').value='';$('mealCalories').value='';$('mealProtein').value='';if($('mealCarbs'))$('mealCarbs').value='';if($('mealFat'))$('mealFat').value='';save()}
+function editMeal(i){
+ let x=data.meals[i];if(!x)return;
+ let name=prompt('Måltid:',x.name);if(name===null)return;
+ let cal=prompt('Kalorier (kcal):',x.cal);if(cal===null)return;
+ let prot=prompt('Protein (g):',x.prot||0);if(prot===null)return;
+ let carbs=prompt('Kolhydrater (g):',x.carbs||0);if(carbs===null)return;
+ let fat=prompt('Fett (g):',x.fat||0);if(fat===null)return;
+ let date=prompt('Datum (ÅÅÅÅ-MM-DD):',x.date);if(date===null)return;
+ if(!name.trim()||n(cal)<0||n(prot)<0||n(carbs)<0||n(fat)<0||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date))return alert('Ogiltiga värden – inget ändrades.');
+ Object.assign(x,{name:name.trim(),cal:n(cal),prot:n(prot),carbs:n(carbs),fat:n(fat),date});save()
+}
+function walkCalc(){let min=n($('walkMinutes').value),speed=n($('walkSpeed').value)||5,km=$('walkDistance').value.trim()===''?min*speed/60:n($('walkDistance').value),met=n($('walkIntensity').value),kcal=met*3.5*data.profile.weight/200*min;$('walkEstimate').textContent=`Sträcka: ${km.toFixed(2)} km (${ $('walkDistance').value.trim()===''?'beräknad från vald hastighet':'manuellt korrigerad'}) • grov bruttoförbrukning: cirka ${fmt(kcal)} kcal. Förbrukningen är osäker och läggs inte automatiskt till matbudgeten.`;return {min,km,kcal,met,steps:n($('walkSteps').value),speed,date:$('walkDate').value||today()}}
 function addWalk(){let x=walkCalc();if(x.min<=0)return alert('Ange promenadtid.');data.walks.push(x);save();$('walkMinutes').value='';$('walkDistance').value='';$('walkSteps').value=''}
-function addGym(){let min=n($('gymMinutes').value),met=n($('gymIntensity').value);if(min<=0)return alert('Ange träningstid.');data.gyms.push({date:$('gymDate').value||today(),type:$('gymType').value,min,kcal:met*3.5*data.profile.weight/200*min});save()}
-function addWeight(){let weight=n($('logWeight').value);if(weight<=0)return alert('Ange giltig vikt.');data.profile.weight=weight;data.weights.push({date:$('weightDate').value||today(),weight});$('weight').value=weight;saveProfileFields();save()}
+function addGym(){let min=n($('gymMinutes').value),met=n($('gymIntensity').value);if(min<=0)return alert('Ange träningstid.');data.gyms.push({date:$('gymDate').value||today(),type:$('gymType').value,min,met,notes:$('gymNotes').value.trim(),kcal:met*3.5*data.profile.weight/200*min});$('gymNotes').value='';save()}
+function addWeight(){let weight=n($('logWeight').value),date=$('weightDate').value||today();if(weight<=0)return alert('Ange giltig vikt.');let old=data.weights.find(x=>x.date===date);if(old)old.weight=weight;else data.weights.push({date,weight});let latest=data.weights.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];if(latest&&latest.date===date)data.profile.weight=weight;$('weight').value=data.profile.weight;saveProfileFields();save()}
 function saveProfileFields(){let p=data.profile;for(let k of ['weight','goalWeight','height','age','activityFactor','calorieGoal','proteinGoal','stepGoal','lossRate'])$(k).value=p[k];$('sex').value=p.sex}
 function del(key,i){if(confirm('Ta bort registreringen?')){data[key].splice(i,1);save()}}
-function editEntry(key,i){let x=data[key][i];let min=prompt('Ändra tid i minuter:',x.min);if(min===null)return;let date=prompt('Ändra datum (ÅÅÅÅ-MM-DD):',x.date);if(date===null)return;x.min=n(min);x.date=date;if(key==='walks'){let km=prompt('Ändra sträcka i km:',x.km);if(km!==null)x.km=n(km);x.kcal=3.5*3.5*data.profile.weight/200*x.min}else{x.kcal=5*3.5*data.profile.weight/200*x.min}save()}
-function makePhotoPrompt(){let notes=$('photoNotes').value;let prompt=`Analysera bilden på min mat. Uppskatta portionsstorlek, kalorier, protein, kolhydrater, fett, salt och socker. Ange osäkerhet och vad som påverkar uppskattningen. Varna sakligt för högt innehåll av exempelvis salt, socker eller mättat fett och förklara eventuella relevanta hälsorisker utan att påstå att bilden kan diagnostisera organskador. Min vikt är ${data.profile.weight} kg. Mina anteckningar: ${notes}`;$('photoPrompt').value=prompt}
+function editEntry(key,i){let x=data[key][i];let min=prompt('Ändra tid i minuter:',x.min);if(min===null)return;if(n(min)<=0)return alert('Tiden måste vara större än noll.');let date=prompt('Ändra datum (ÅÅÅÅ-MM-DD):',x.date);if(date===null)return;x.min=n(min);x.date=date;if(key==='walks'){let km=prompt('Ändra sträcka i km:',x.km);if(km===null)return;if(n(km)<0)return alert('Sträckan kan inte vara negativ.');x.km=n(km);x.kcal=n(x.met||3.5)*3.5*data.profile.weight/200*x.min}else{x.kcal=n(x.met||5)*3.5*data.profile.weight/200*x.min}save()}
+function editWeight(date,old){let x=data.weights.find(v=>v.date===date&&v.weight===old);if(!x)return;let v=prompt('Korrigera vikt (kg):',x.weight);if(v===null)return;if(n(v)<=0)return alert('Ogiltig vikt.');x.weight=n(v);let latest=data.weights.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];if(latest===x)data.profile.weight=x.weight;saveProfileFields();save()}
+function delWeight(date,old){let i=data.weights.findIndex(v=>v.date===date&&v.weight===old);if(i<0)return;if(confirm('Ta bort invägningen?')){data.weights.splice(i,1);let latest=data.weights.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];if(latest)data.profile.weight=latest.weight;saveProfileFields();save()}}
+function makePhotoPrompt(){let notes=$('photoNotes').value;let prompt=`Jag bifogar en bild av min mat i ChatGPT. Analysera bilden och uppskatta portionsstorlek, kalorier, protein, kolhydrater, fett, salt och socker. Ange osäkerhet och vad som påverkar uppskattningen. Varna sakligt för högt innehåll av exempelvis salt, socker eller mättat fett och förklara eventuella relevanta hälsorisker utan att påstå att bilden kan diagnostisera organskador. Min vikt är ${data.profile.weight} kg. Mina anteckningar: ${notes}`;$('photoPrompt').value=prompt+'\n\nViktigt: ange ett intervall och låg/medel/hög säkerhet. Säg tydligt vad som inte går att avgöra från bilden. Gör inga diagnoser och påstå inte att en enskild måltid skadar ett visst organ.'}
 function makeChangePrompt(){$('changePrompt').value=`Jag vill ändra min personliga Hälsocoach-app. Behåll befintliga funktioner och sparad data om jag inte uttryckligen ber att ta bort dem. Gör följande ändring:\n${$('changeRequest').value}\nLeverera en ny komplett nedladdningsbar version och se till att alla funktioner fortsätter fungera.`}
-function copyText(id){$(id).select();document.execCommand('copy');alert('Text kopierad.')}
+async function copyText(id){let el=$(id);try{await navigator.clipboard.writeText(el.value);alert('Text kopierad.')}catch{el.select();document.execCommand('copy');alert('Om kopieringen inte fungerade kan du markera texten och kopiera manuellt.')}}
 function exportData(){let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='min-halsocoach-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();alert('Data importerad.')}catch{alert('Filen kunde inte läsas.')}};r.readAsText(f)}
-function clearData(){if(confirm('Är du säker? All lokal data raderas.')){localStorage.removeItem('minHalsocoach');location.reload()}}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let incoming=JSON.parse(r.result);if(!incoming.profile||!Array.isArray(incoming.meals)||!Array.isArray(incoming.walks)||!Array.isArray(incoming.gyms)||!Array.isArray(incoming.weights))throw Error('format');data=incoming;saveProfileFields();save();alert('Data importerad.')}catch{alert('Filen verkar inte vara en giltig Hälsocoach-säkerhetskopia. Dina nuvarande uppgifter har inte ändrats.')}};r.readAsText(f)}
+function exportCSV(){
+ const rows=[['Datum','Måltid','kcal','Protein_g','Kolhydrater_g','Fett_g','Källa'],...data.meals.map(m=>[m.date,m.name,m.cal||0,m.prot||0,m.carbs||0,m.fat||0,m.source||'manuell'])];
+ const csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='min-halsocoach-mat.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)
+}
+function clearData(){if(confirm('Vill du verkligen radera ALLA lokala registreringar? Exportera en säkerhetskopia först om du vill behålla dem.')&&confirm('Sista kontrollen: detta kan inte ångras. Radera allt?')){localStorage.removeItem('minHalsocoach');location.reload()}}
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $('foodPhoto').onchange=e=>{let f=e.target.files[0];if(f){let img=$('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block';}};
 $('walkMinutes').oninput=walkCalc;$('walkSpeed').oninput=walkCalc;$('walkDistance').oninput=walkCalc;$('walkIntensity').onchange=walkCalc;
-$('gymMinutes').oninput=()=>{$('gymEstimate').textContent='Uppskattad förbrukning: '+fmt(n($('gymIntensity').value)*3.5*data.profile.weight/200*n($('gymMinutes').value))+' kcal';};$('gymIntensity').onchange=$('gymMinutes').oninput;
+$('gymMinutes').oninput=()=>{$('gymEstimate').textContent='Grov bruttoförbrukning: cirka '+fmt(n($('gymIntensity').value)*3.5*data.profile.weight/200*n($('gymMinutes').value))+' kcal. Inte ett exakt mätvärde och inte automatiskt extra matutrymme.';};$('gymIntensity').onchange=$('gymMinutes').oninput;
 for(let id of ['mealDate','walkDate','gymDate','weightDate','photoDate'])dateInput(id);
 saveProfileFields();$('logWeight').value=data.profile.weight;render();walkCalc();$('gymMinutes').oninput();
 
@@ -250,21 +324,29 @@ function savePhotoMeal(){
 }
 
 </script>
+
+
+
 <script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+let deferredInstallPrompt=null, pendingWorker=null;
+const installBtn=document.getElementById('installApp'), updateBtn=document.getElementById('updateApp');
+const statusEl=document.getElementById('connectionStatus');
+function updateConnection(){if(statusEl){statusEl.textContent=navigator.onLine?'ONLINE':'OFFLINE · lokalt läge';statusEl.style.color=navigator.onLine?'#9ce8c5':'#f2ca83';}}
+window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);updateConnection();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;if(installBtn)installBtn.hidden=false;});
+if(installBtn)installBtn.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Öppna sidan i Chrome-menyn och välj Installera appen eller Lägg till på startskärmen.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installBtn.hidden=true;});
+window.addEventListener('appinstalled',()=>{if(installBtn)installBtn.hidden=true;});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',async()=>{
+  try{
+   const reg=await navigator.serviceWorker.register('./sw.js');
+   if(reg.waiting){pendingWorker=reg.waiting;if(updateBtn)updateBtn.hidden=false;}
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){pendingWorker=w;if(updateBtn)updateBtn.hidden=false;}});});
+   if(updateBtn)updateBtn.addEventListener('click',()=>{if(pendingWorker){pendingWorker.postMessage({type:'SKIP_WAITING'});updateBtn.textContent='Uppdaterar…';updateBtn.disabled=true;}else reg.update();});
+   navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
+  }catch(e){console.warn('Offline-stöd kunde inte startas',e);}
+ });
 }
-
-function savePhotoMeal(){
-  const name=$('photoMealName').value.trim()||'Mat från foto';
-  const cal=n($('photoCalories').value), prot=n($('photoProtein').value), date=$('photoDate').value||today();
-  if(!cal || cal<0){alert('Fyll i eller korrigera kalorierna först.');return;}
-  data.meals.push({name,cal,prot,date,source:'photo',portion:$('photoPortion').value,carbs:n($('photoCarbs').value),fat:n($('photoFat').value),salt:n($('photoSalt').value)});
-  save();
-  alert('Måltiden har sparats i matdagboken. Du kan ändra den där.');
-  ['photoMealName','photoPortion','photoCalories','photoProtein','photoCarbs','photoFat','photoSalt'].forEach(id=>$(id).value='');
-}
-
 </script>
 
 </body></html>

@@ -1,14 +1,20 @@
 {
-  "name": "Min Hälsocoach",
+  "id": "./",
+  "name": "Min Hälsocoach PRO",
   "short_name": "Hälsocoach",
-  "description": "Personlig kost-, promenad- och träningsdagbok",
+  "description": "Personlig kost-, vikt-, promenad- och träningsdagbok med Truth Mode.",
   "lang": "sv-SE",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
+  "background_color": "#080e19",
+  "theme_color": "#080e19",
+  "categories": [
+    "health",
+    "fitness",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
